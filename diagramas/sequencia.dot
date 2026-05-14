@@ -1,0 +1,17 @@
+digraph G { rankdir=LR; node [shape=box, fontname="Arial", fontsize=9, style=filled, fillcolor="#F8FAFC"]; edge [fontname="Arial", fontsize=9];
+Cliente -> Interface [label="1. consulta produtos"];
+Interface -> Catalogo [label="2. solicitar lista"];
+Catalogo -> Interface [label="3. produtos disponíveis"];
+Cliente -> Interface [label="4. adiciona item ao carrinho"];
+Interface -> Carrinho [label="5. atualizar carrinho"];
+Cliente -> Interface [label="6. finalizar compra"];
+Interface -> Entrega [label="7. calcular frete"];
+Entrega -> Interface [label="8. frete e prazo"];
+Interface -> Pagamento [label="9. enviar dados de pagamento"];
+Pagamento -> Gateway [label="10. autorizar pagamento"];
+Gateway -> Pagamento [label="11. aprovado"];
+Pagamento -> Pedido [label="12. confirmar pedido"];
+Pedido -> Estoque [label="13. baixar estoque"];
+Pedido -> Interface [label="14. confirmação e número do pedido"];
+Interface -> Cliente [label="15. exibir pedido confirmado"];
+}

@@ -1,0 +1,34 @@
+digraph G {
+rankdir=LR; splines=true; nodesep=.45; ranksep=.8;
+node [shape=ellipse, style=filled, fillcolor="#F7FAFC", fontname="Arial", fontsize=10];
+edge [fontname="Arial", fontsize=9];
+subgraph cluster_sys {label="Sistema de e-commerce Café Serra Azul"; style="rounded,dashed"; color="#64748B";
+Cadastrar [label="Cadastrar cliente"];
+Login [label="Realizar login"];
+Consultar [label="Consultar catálogo"];
+Detalhe [label="Visualizar produto"];
+Carrinho [label="Gerenciar carrinho"];
+Frete [label="Calcular frete"];
+Pedido [label="Finalizar pedido"];
+Pagamento [label="Realizar pagamento"];
+Acompanhar [label="Acompanhar pedido"];
+AdminProd [label="Gerenciar produtos"];
+AdminEst [label="Atualizar estoque"];
+AdminPed [label="Gerenciar pedidos"];
+Relatorio [label="Emitir relatório de vendas"];
+}
+node [shape=plaintext, fillcolor="white"];
+Visitante [label="Visitante"];
+Cliente [label="Cliente"];
+Admin [label="Administrador"];
+Gateway [label="Sistema de pagamento"];
+Entrega [label="Sistema de entrega"];
+Visitante -> Consultar; Visitante -> Detalhe; Visitante -> Cadastrar; Visitante -> Login;
+Cliente -> Consultar; Cliente -> Detalhe; Cliente -> Carrinho; Cliente -> Frete; Cliente -> Pedido; Cliente -> Pagamento; Cliente -> Acompanhar;
+Admin -> AdminProd; Admin -> AdminEst; Admin -> AdminPed; Admin -> Relatorio;
+Pagamento -> Gateway [label="<<include>>"];
+Frete -> Entrega [label="consulta"];
+Pedido -> Frete [label="<<include>>"];
+Pedido -> Pagamento [label="<<include>>"];
+AdminPed -> Entrega [label="atualiza envio"];
+}

@@ -1,0 +1,25 @@
+digraph G { rankdir=TB; node [shape=record, fontname="Arial", fontsize=9, style=filled, fillcolor="#F8FAFC"]; edge [fontname="Arial", fontsize=9];
+Cliente [label="{Cliente|idCliente:int\nnome:string\nemail:string\nsenhaHash:string\ntelefone:string|cadastrar()\nlogin()\natualizarDados()}"];
+Endereco [label="{Endereco|idEndereco:int\nlogradouro:string\ncidade:string\nuf:string\ncep:string|validarCEP()}"];
+Produto [label="{Produto|idProduto:int\nnome:string\ndescricao:string\npreco:decimal\ncategoria:string\nativo:boolean|consultar()\natualizarPreco()}"];
+Estoque [label="{Estoque|idEstoque:int\nquantidade:int\nminimo:int|baixar()\nrepor()}"];
+Carrinho [label="{Carrinho|idCarrinho:int\ndataCriacao:date|adicionarItem()\nremoverItem()\ncalcularTotal()}"];
+ItemCarrinho [label="{ItemCarrinho|quantidade:int\nprecoUnitario:decimal|subtotal()}"];
+Pedido [label="{Pedido|idPedido:int\ndata:date\nstatus:string\nvalorTotal:decimal|confirmar()\ncancelar()\natualizarStatus()}"];
+ItemPedido [label="{ItemPedido|quantidade:int\nprecoUnitario:decimal|subtotal()}"];
+Pagamento [label="{Pagamento|idPagamento:int\nmetodo:string\nstatus:string\nvalor:decimal|autorizar()\nconfirmar()\nestornar()}"];
+Entrega [label="{Entrega|idEntrega:int\ntransportadora:string\ncodigoRastreio:string\nfrete:decimal\nprazo:int|calcularFrete()\natualizarRastreio()}"];
+Administrador [label="{Administrador|idAdmin:int\nnome:string\nemail:string|gerenciarProdutos()\ngerenciarPedidos()}"];
+Cliente -> Endereco [label="1..* possui"];
+Cliente -> Carrinho [label="1 possui"];
+Carrinho -> ItemCarrinho [label="1..* contém"];
+ItemCarrinho -> Produto [label="1 refere-se"];
+Cliente -> Pedido [label="0..* realiza"];
+Pedido -> ItemPedido [label="1..* contém"];
+ItemPedido -> Produto [label="1 refere-se"];
+Produto -> Estoque [label="1 controla"];
+Pedido -> Pagamento [label="1 possui"];
+Pedido -> Entrega [label="1 possui"];
+Administrador -> Produto [label="gerencia"];
+Administrador -> Pedido [label="acompanha"];
+}

@@ -1,0 +1,12 @@
+digraph G { rankdir=LR; node [shape=ellipse, fontname="Arial", fontsize=10, style=filled, fillcolor="#F8FAFC"]; edge [fontname="Arial", fontsize=9];
+Criado -> AguardandoPagamento [label="checkout concluído"];
+AguardandoPagamento -> Pago [label="pagamento aprovado"];
+AguardandoPagamento -> Cancelado [label="prazo expirado / cliente cancela"];
+Pago -> EmSeparacao [label="pedido liberado"];
+Pago -> Cancelado [label="cancelamento aprovado"];
+EmSeparacao -> Enviado [label="postagem realizada"];
+Enviado -> Entregue [label="entrega confirmada"];
+Enviado -> Devolvido [label="recusa/devolução"];
+Devolvido -> Reembolsado [label="estorno processado"];
+Cancelado -> Reembolsado [label="se pago"];
+}
